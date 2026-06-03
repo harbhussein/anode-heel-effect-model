@@ -16,11 +16,11 @@ The model captures this behavior using a pre-trained **Gradient Boosting Regress
 ## Features
 
 - ✅ Pre-trained ML model (Gradient Boosting Regressor)
-- ✅ Energy-dependent intensity prediction (40-150 kVp range)
+- ✅ Energy-dependent intensity prediction (50-120 kVp range)
 - ✅ High-resolution angular interpolation (0.1° steps)
 - ✅ Siemens-to-Philips fine-tuning notebook using measured Excel datasets
 - ✅ PTW semiconductor detector measurement files for Siemens and Philips machines
-- ✅ Integration-ready for GGEMS simulations
+- ✅ Integration-ready for GGEMS and OpenGATE 10 simulations
 - ✅ Minimal dependencies
 
 ## Installation
