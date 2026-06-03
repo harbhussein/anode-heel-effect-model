@@ -52,6 +52,7 @@ env/
 .pytest_cache/
 .coverage
 htmlcov/
+.ipynb_checkpoints/
 
 # Output files
 *.log

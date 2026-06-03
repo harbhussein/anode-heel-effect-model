@@ -7,17 +7,19 @@ This Python module implements a machine learning-based model for predicting the 
 ## What is the Anode Heel Effect?
 
 In X-ray tubes, the anode target is positioned at an oblique angle. This causes:
-- **Higher intensity** on the anode side of the beam
-- **Lower intensity** on the cathode side
+- **Higher intensity** on the cathode side of the beam
+- **Lower intensity** on the anode side of the beam
 - This variation affects dose distributions in medical imaging
 
-The model captures this behavior using a pre-trained **Gradient Boosting Regressor** that predicts intensity weights based on the X-ray tube operating voltage (kVp).
+The model captures this behavior using a pre-trained **Gradient Boosting Regressor** that predicts intensity weights based on the X-ray tube operating voltage (kVp). The repository also includes a notebook for adapting a Siemens/Platimed-trained model to Philips/Cavale measurements using PTW semiconductor detector readings.
 
 ## Features
 
 - ✅ Pre-trained ML model (Gradient Boosting Regressor)
 - ✅ Energy-dependent intensity prediction (40-150 kVp range)
 - ✅ High-resolution angular interpolation (0.1° steps)
+- ✅ Siemens-to-Philips fine-tuning notebook using measured Excel datasets
+- ✅ PTW semiconductor detector measurement files for Siemens and Philips machines
 - ✅ Integration-ready for GGEMS simulations
 - ✅ Minimal dependencies
 
@@ -30,6 +32,7 @@ The model captures this behavior using a pre-trained **Gradient Boosting Regress
 - scipy
 - scikit-learn
 - joblib
+- matplotlib, seaborn, openpyxl, notebook/jupyter for the fine-tuning notebook
 
 ### Setup
 
@@ -38,6 +41,30 @@ git clone https://github.com/husseinharb124-code/anode_heel_effect_model.git
 cd anode_heel_effect_model
 pip install -r requirements.txt
 ```
+
+## Fine-Tuning Notebook
+
+`Model_GradientBoostingRegressor_Fine_Tuning_github.ipynb` documents the model adaptation workflow:
+
+1. Load Siemens/Platimed and Philips/Cavale anode heel effect measurements from Excel files.
+2. Prepare shared features: `Distance`, `Energy`, `Theta`, and `ThetaDegrees`.
+3. Train the Siemens base Gradient Boosting Regressor.
+4. Fine-tune the Siemens model on Philips residuals.
+5. Compare the adapted transfer model with a Philips-only model.
+6. Evaluate energy-wise accuracy and sampling strategies for Philips fine-tuning.
+
+The measurement files are stored in `data/`:
+
+- `all_energies_weights_siemens.xlsx`: Siemens/Platimed measurement-derived weights.
+- `all_energies_weights_philips.xlsx`: Philips/Cavale measurement-derived weights from PTW semiconductor detector readings.
+
+Run the notebook with:
+
+```bash
+jupyter notebook Model_GradientBoostingRegressor_Fine_Tuning_github.ipynb
+```
+
+The notebook uses relative paths by default and writes optional artifacts to `outputs/` when `SAVE_ARTIFACTS = True`.
 
 ## Usage
 
@@ -109,9 +136,15 @@ These are loaded automatically from the module directory.
 ```
 anode_heel_effect_model/
 ├── anode_heel_effect_model.py    # Main module
+├── Model_GradientBoostingRegressor_Fine_Tuning_github.ipynb
+│                                  # Siemens-to-Philips fine-tuning workflow
 ├── data/
 │   ├── scaler.pkl               # Pre-trained feature scaler
-│   └── gbr_model.pkl            # Pre-trained ML model
+│   ├── gbr_model.pkl            # Pre-trained ML model
+│   ├── all_energies_weights_siemens.xlsx
+│   │                             # Siemens/Platimed measured weights
+│   └── all_energies_weights_philips.xlsx
+│                                 # Philips/Cavale measured weights
 ├── requirements.txt              # Python dependencies
 └── README.md                     # This file
 ```
@@ -147,6 +180,10 @@ RuntimeError: Model prediction failed
 - **Speed**: <1ms per prediction (very fast)
 - **Memory**: Minimal (model fits in ~1-10 MB)
 - **Accuracy**: Depends on training data quality (±5-10% typical)
+
+## Measurement Data
+
+The Excel files contain machine-specific anode heel effect readings derived from PTW semiconductor detector measurements. They are used for training, fine-tuning, and comparing Siemens/Platimed and Philips/Cavale beam intensity profiles.
 
 ## References
 
