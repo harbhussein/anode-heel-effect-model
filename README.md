@@ -203,10 +203,14 @@ For questions, bug reports, or model retraining requests, use the GitHub Issues 
 If you use this model in your research, please cite:
 
 ```bibtex
-@software{anode_heel_effect_2024,
-  title={Anode Heel Effect Model for Medical Imaging Simulations},
-  author={Harb, Hussein},
+@article{harb2026machine,
+  title={Machine learning-based modeling of the anode heel effect in x-ray Beam Monte Carlo simulations},
+  author={Harb, Hussein and Benoit, Didier and Rannou, Axel and Pham, Chi-Hieu and Tissot, Valentin and Nasr, Bahaa and Bert, Julien},
+  journal={Physics in Medicine \& Biology},
+  volume={71},
+  number={1},
+  pages={015007},
   year={2026},
-  url={https://github.com/husseinharb124-code/anode_heel_effect_model}
+  publisher={IOP Publishing}
 }
 ```
