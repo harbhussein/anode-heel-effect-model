@@ -119,8 +119,7 @@ phi_weights, phi_angles = get_phi_distribution(tube_kvp)
 
 ### Predictions
 - **Output**: Relative X-ray intensity weights at 19 discrete angles
-- **Resolution**: Interpolated to 190 fine-resolution angles (0.1° steps)
-- **Range**: Typically valid for 40-150 kVp (medical imaging range)
+- **Range**: Typically valid for 50-120 kVp (medical imaging range)
 
 ### Model Files
 
@@ -156,7 +155,7 @@ These are based on the training dataset and should be consistent with your simul
 
 ```python
 SOURCE_DISTANCE_CM = 70  # Distance from source to angle calculation baseline
-MEAN_DOSERATE = 0.004181104805128205  # Dataset mean (for feature scaling)
+MEAN_DOSERATE = 0.00418  # Dataset mean (for feature scaling)
 ```
 
 If your simulation uses different geometry, retrain the model or update these constants consistently.
