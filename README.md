@@ -181,7 +181,7 @@ The Excel files contain machine-specific anode heel effect readings derived from
 - https://iopscience.iop.org/article/10.1088/1361-6560/ae2cdf/meta
 ## License
 
-No license file is included yet. Add one before publishing this repository as open-source software.
+No license file is included yet.
 
 ## Author & Contact
 
