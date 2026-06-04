@@ -161,7 +161,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '.../data/gbr_model.pkl'
 ```
 RuntimeError: Model prediction failed
 ```
-**Solution**: Check input kVp is in valid range (typically 40-150 kVp).
+**Solution**: Check input kVp is in valid range (typically 50-120 kVp).
 
 ## Performance Notes
 
