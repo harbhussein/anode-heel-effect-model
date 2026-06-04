@@ -55,7 +55,7 @@ pip install -r requirements.txt
 
 The measurement files are stored in `data/`:
 
-- `all_energies_weights_siemens.xlsx`: Siemens/Platimed measurement-derived weights.
+- `all_energies_weights_siemens.xlsx`: Siemens/Platimed measurement-derived weights from PTW semiconductor detector readings.
 - `all_energies_weights_philips.xlsx`: Philips/Cavale measurement-derived weights from PTW semiconductor detector readings.
 
 Run the notebook with:
@@ -82,15 +82,6 @@ print(f"Weight shape: {phi_weights.shape}")
 print(f"Angle range: {np.degrees(phi_angles[0]):.1f}° to {np.degrees(phi_angles[-1]):.1f}°")
 ```
 
-### Output
-
-- **phi_weights** (array, shape (190,)): Relative X-ray intensity at each angle
-  - Values normalized to represent intensity distribution
-  - Higher values = higher intensity at that angle
-  
-- **phi_angles** (array, shape (190,)): Angular positions in radians
-  - Approximately -90° to +90° (adjusted for simulation coordinates)
-  - 0.1° angular resolution
 
 ### Integration with GGEMS
 
@@ -155,7 +146,6 @@ These are based on the training dataset and should be consistent with your simul
 
 ```python
 SOURCE_DISTANCE_CM = 70  # Distance from source to angle calculation baseline
-MEAN_DOSERATE = 0.00418  # Dataset mean (for feature scaling)
 ```
 
 If your simulation uses different geometry, retrain the model or update these constants consistently.
