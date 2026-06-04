@@ -9,7 +9,6 @@ This Python module implements a machine learning-based model for predicting the 
 In X-ray tubes, the anode target is positioned at an oblique angle. This causes:
 - **Higher intensity** on the cathode side of the beam
 - **Lower intensity** on the anode side of the beam
-- This variation affects dose distributions in medical imaging
 
 The model captures this behavior using a pre-trained **Gradient Boosting Regressor** that predicts intensity weights based on the X-ray tube operating voltage (kVp). The repository also includes a notebook for adapting a Siemens/Platimed-trained model to Philips/Cavale measurements using PTW semiconductor detector readings.
 
